@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ashi Supakorn — Official Website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Athiti:wght@200;300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ---------- 1) ตัวแปร: แก้สีและฟอนต์ที่นี่ที่เดียว ---------- */
+:root {
+  color-scheme: dark;
+  --bg: #0a0a0b;
+  --surface: #141416;
+  --text: #ecebe8;
+  --muted: #8f8e92;
+  --line: #2a2a2f;
+  --accent: #cdb98f;               /* ทองอ่อน สีเดียวที่ใช้เน้น */
+  --display: "Cormorant Garamond", "Athiti", serif;
+  --label: "Jost", "Athiti", sans-serif;
+  --body: "Athiti", system-ui, sans-serif;
+  /* รูปพื้นหลังหน้าแรก: เอาคอมเมนต์ออกแล้วใส่ชื่อไฟล์รูป */
+  /* --hero-img: url("hero.jpg"); */
+}
+
+/* ---------- 2) พื้นฐาน ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: var(--body); font-size: 1.0625rem; line-height: 1.8;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+body.no-scroll { overflow: hidden; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+/* ตัวหนังสือเล็ก ตัวพิมพ์ใหญ่ เว้นระยะ ใช้กับเมนูและป้ายต่างๆ */
+.label { font-family: var(--label); font-weight: 400; font-size: .75rem; letter-spacing: .24em; text-transform: uppercase; }
+
+/* ---------- 3) เมนูบาร์: โปร่งใสบนรูป แล้วทึบเมื่อเลื่อน ---------- */
+.topbar {
+  position: fixed; inset: 0 0 auto 0; z-index: 20;
+  padding-top: env(safe-area-inset-top, 0);
+  background: linear-gradient(rgba(10,10,11,.75), transparent);
+  transition: background .3s;
+}
+.topbar.scrolled, .topbar.open { background: rgba(10,10,11,.94); }
+.topbar-in {
+  max-width: 80rem; margin: 0 auto; min-height: 4.25rem;
+  padding: 0 clamp(1.25rem, 5vw, 3rem);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.brand { position: relative; z-index: 2; font-family: var(--label); font-weight: 500; font-size: .85rem; letter-spacing: .3em; text-transform: uppercase; text-decoration: none; }
+.menu { display: flex; gap: .25rem; }
+.menu a {
+  position: relative; padding: .75rem .9rem;
+  font-family: var(--label); font-size: .75rem; letter-spacing: .24em; text-transform: uppercase;
+  text-decoration: none; color: var(--muted); transition: color .2s;
+}
+.menu a::after {
+  content: ""; position: absolute; left: .9rem; right: .9rem; bottom: .4rem; height: 1px;
+  background: var(--accent); transform: scaleX(0); transition: transform .25s;
+}
+.menu a:hover, .menu a[aria-current="true"] { color: var(--text); }
+.menu a:hover::after, .menu a[aria-current="true"]::after { transform: scaleX(1); }
+.menu-btn { display: none; position: relative; z-index: 2; width: 2.75rem; height: 2.75rem; border: 0; background: transparent; color: var(--text); cursor: pointer; place-items: center; }
+.menu-btn svg { width: 1.6rem; height: 1.6rem; }
+
+@media (max-width: 800px) {
+  .menu-btn { display: grid; }
+  /* มือถือ: เมนูเต็มจอ ตัวอักษรใหญ่กลางจอ */
+  .menu {
+    position: fixed; inset: 0; background: rgba(10,10,11,.97);
+    flex-direction: column; align-items: center; justify-content: center; gap: .75rem;
+    opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s;
+  }
+  .topbar.open .menu { opacity: 1; visibility: visible; }
+  .menu a { font-family: var(--display); font-size: 2rem; letter-spacing: .12em; color: var(--text); }
+  .menu a::after { left: 0; right: 0; bottom: .5rem; }
+}
+
+/* ---------- 4) Hero เต็มจอ ---------- */
+.hero {
+  position: relative; min-height: 100vh; min-height: 100svh;
+  display: grid; place-items: center; text-align: center;
+  padding: 6rem 1.5rem 5rem;
+  background:
+    radial-gradient(60rem 38rem at 50% 35%, rgba(205,185,143,.12), transparent 70%),
+    linear-gradient(rgba(10,10,11,.45), var(--bg)),
+    var(--hero-img, none);
+  background-size: cover; background-position: center;
+}
+.hero .label { color: var(--accent); margin-bottom: 1.5rem; }
+.hero h1 {
+  font-family: var(--display); font-weight: 400; text-transform: uppercase;
+  font-size: clamp(2.5rem, 9vw, 6rem); line-height: 1.1; letter-spacing: .16em;
+  padding-left: .16em; /* ชดเชยระยะท้ายตัวอักษร ให้ชื่ออยู่กลางจริง */
+}
+.hero-in { animation: rise 1.2s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.cue { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); color: var(--muted); text-decoration: none; text-align: center; padding-bottom: 3.25rem; }
+.cue::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 1px; height: 2.5rem; background: linear-gradient(var(--accent), transparent); }
+.cue:hover { color: var(--text); }
+
+/* สไลด์ใน Hero: สไลด์ 1 = วิดีโอ, สไลด์ 2 = รูป */
+.hero { overflow: hidden; }
+.slides { position: absolute; inset: 0; z-index: 0; }
+.slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .8s, visibility .8s; }
+.slide.active { opacity: 1; visibility: visible; }
+.slide video, .slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.slide video, .slide img { filter: grayscale(1) brightness(.7); }   /* เอาออกถ้าอยากได้สีจริง */
+.hero::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(rgba(10,10,11,.35), rgba(10,10,11,.15) 40%, var(--bg)); }
+.hero-in, .cue { z-index: 2; }
+.hero-in { position: relative; }
+.arrow {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
+  width: 3.5rem; height: 3.5rem; display: grid; place-items: center;
+  border: 0; background: transparent; color: #fff; cursor: pointer; transition: transform .2s, color .2s;
+}
+.arrow svg { width: 2.5rem; height: 2.5rem; }
+.arrow.prev { left: clamp(.5rem, 3vw, 2.5rem); }
+.arrow.next { right: clamp(.5rem, 3vw, 2.5rem); }
+.arrow.prev:hover { transform: translateY(-50%) translateX(-4px); color: var(--accent); }
+.arrow.next:hover { transform: translateY(-50%) translateX(4px); color: var(--accent); }
+
+/* ---------- 5) ส่วนต่างๆ ---------- */
+.section { max-width: 72rem; margin: 0 auto; padding: clamp(4rem, 11vw, 7.5rem) clamp(1.25rem, 5vw, 3rem); }
+.sec-title {
+  font-family: var(--display); font-weight: 500; text-transform: uppercase; text-align: center;
+  font-size: clamp(1.9rem, 5.5vw, 3rem); letter-spacing: .14em; padding-left: .14em; margin-bottom: clamp(2.5rem, 7vw, 4rem);
+}
+.sec-title::after { content: ""; display: block; width: 2.5rem; height: 1px; background: var(--accent); margin: 1.25rem auto 0; }
+
+/* รายการเพลง */
+.songs-list { max-width: 52rem; margin: 0 auto; counter-reset: song; }
+.song { counter-increment: song; border-top: 1px solid var(--line); }
+.song:last-child { border-bottom: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: 3rem 1fr auto; gap: .5rem 1.5rem; align-items: center; padding: 1.5rem 0; }
+.info h3 { display: inline; font-family: var(--display); font-weight: 500; font-size: 1.6rem; line-height: 1.3; transition: color .2s; }
+.info h3::before {
+  content: counter(song, decimal-leading-zero);
+  font-family: var(--label); font-size: .72rem; letter-spacing: .2em; color: var(--accent);
+  margin-right: 1.1rem; vertical-align: .3em;
+}
+.song:hover h3, .song.is-open h3 { color: var(--accent); }
+
+.play {
+  width: 3rem; height: 3rem; border-radius: 50%; cursor: pointer;
+  border: 1px solid var(--accent); background: transparent; color: var(--accent);
+  display: grid; place-items: center; transition: background .2s, color .2s;
+}
+.play:hover, .play[aria-expanded="true"] { background: var(--accent); color: var(--bg); }
+.play svg { width: 1.1rem; height: 1.1rem; fill: currentColor; grid-area: 1 / 1; }
+.play .i-pause { display: none; }
+.play[aria-expanded="true"] .i-play { display: none; }
+.play[aria-expanded="true"] .i-pause { display: block; }
+
+.eq { display: none; gap: 3px; align-items: flex-end; height: .9rem; margin-left: .8rem; }
+.is-open .eq { display: inline-flex; }
+.eq i { width: 2px; background: var(--accent); animation: bounce 1s ease-in-out infinite; }
+.eq i:nth-child(2) { animation-delay: .2s; }
+.eq i:nth-child(3) { animation-delay: .4s; }
+@keyframes bounce { 0%, 100% { height: 25%; } 50% { height: 100%; } }
+
+.links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+.links a { font-family: var(--label); font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; text-decoration: none; color: var(--muted); padding: .5rem 0; transition: color .2s; }
+.links a:hover { color: var(--accent); }
+
+.player { padding: 0 0 1.75rem; }
+.player[hidden] { display: none; }
+.player audio { width: 100%; display: block; }
+.player iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; display: block; }
+.player p { color: var(--muted); font-size: .95rem; }
+.player a { color: var(--accent); }
+
+/* Profile */
+.profile-grid { display: grid; gap: 2.5rem; align-items: center; max-width: 60rem; margin: 0 auto; }
+@media (min-width: 700px) { .profile-grid { grid-template-columns: 1fr 1.4fr; gap: 4rem; } }
+.photo { width: 100%; max-width: 22rem; aspect-ratio: 4 / 5; object-fit: cover; margin: 0 auto; background: linear-gradient(160deg, #2c2824, #0f0f11); border: 1px solid var(--line); }
+.facts div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding: 1.1rem 0; border-top: 1px solid var(--line); align-items: baseline; }
+.facts div:last-child { border-bottom: 1px solid var(--line); }
+.facts dt { font-family: var(--label); font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
+.facts dd { font-family: var(--display); font-size: 1.3rem; }
+
+/* Biography + Contact */
+.prose { max-width: 38rem; margin: 0 auto; text-align: center; }
+.prose p + p { margin-top: 1.25rem; }
+.prose p { color: var(--muted); }
+.mail { font-family: var(--display); font-size: clamp(1.6rem, 6vw, 2.5rem); color: var(--text); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: .15rem; transition: color .2s; }
+.mail:hover { color: var(--accent); }
+.social { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 2.5rem; margin-top: 3rem; }
+.social a { text-decoration: none; color: var(--muted); padding: .75rem 0; transition: color .2s; }
+.social a:hover { color: var(--accent); }
+
+/* Gallery */
+.gallery { display: grid; gap: .5rem; grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 700px) { .gallery { grid-template-columns: repeat(3, 1fr); gap: .75rem; } }
+.shot { aspect-ratio: 1; margin: 0; overflow: hidden; background: linear-gradient(135deg, hsl(var(--hue) 22% 26%), hsl(calc(var(--hue) + 40) 18% 10%)); transition: filter .3s; }
+.shot:nth-child(1), .shot:nth-child(4) { aspect-ratio: 4 / 5; }
+.shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s; }
+.shot:hover { filter: brightness(1.25); }
+.shot:hover img { transform: scale(1.04); }
+
+/* Performance */
+.shows { list-style: none; padding: 0; max-width: 52rem; margin: 0 auto; }
+.show { display: grid; grid-template-columns: 5rem 1fr auto; gap: .5rem 1.75rem; align-items: center; padding: 1.5rem 0; border-top: 1px solid var(--line); }
+.show:last-child { border-bottom: 1px solid var(--line); }
+.show time { text-align: center; line-height: 1.1; }
+.show .d { display: block; font-family: var(--display); font-size: 2.6rem; font-weight: 500; }
+.show .m { display: block; font-family: var(--label); font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-top: .35rem; }
+.show h3 { font-family: var(--display); font-weight: 500; font-size: 1.5rem; line-height: 1.3; }
+.show p { color: var(--muted); font-size: .98rem; }
+.ticket { display: inline-block; padding: .8rem 1.6rem; border: 1px solid var(--accent); color: var(--accent); text-decoration: none; white-space: nowrap; transition: background .2s, color .2s; }
+.ticket:hover { background: var(--accent); color: var(--bg); }
+.ticket.sold { border-color: var(--line); color: var(--muted); }
+.ticket.sold:hover { background: transparent; color: var(--muted); }
+@media (max-width: 600px) {
+  .show { grid-template-columns: 4rem 1fr; gap: .5rem 1.25rem; }
+  .ticket { grid-column: 2; justify-self: start; margin-top: .5rem; }
+}
+
+.footer { text-align: center; color: var(--muted); padding: 3rem 1.5rem 4rem; border-top: 1px solid var(--line); font-size: .68rem; }
+
+@media (max-width: 600px) {
+  .row { grid-template-columns: 3rem 1fr; }
+  .links { grid-column: 2; }
+  .info h3 { font-size: 1.4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-in { animation: none; }
+  .eq i { animation: none; height: 60%; }
+  * { transition: none !important; }
+}
+
+/* หน้าจองบัตรแบบหน้าต่างเด้ง */
+.booking-modal { position: fixed; inset: 0; z-index: 1000; background: #0a0a0b; display: none; }
+.booking-modal.open { display: block; }
+.booking-modal iframe { width: 100%; height: 100%; border: 0; display: block; }
+.booking-x { position: absolute; top: calc(.6rem + env(safe-area-inset-top, 0px)); right: .75rem; z-index: 2; width: 2.75rem; height: 2.75rem; border: 1px solid #2a2a2f; border-radius: 50%; background: #141416; color: #ecebe8; font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.booking-x:hover { color: #cdb98f; border-color: #cdb98f; }
+body.booking-open { overflow: hidden; }
+</style>
+</head>
+<body>
+
+<!-- เมนูบาร์ -->
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#home">Ashi Supakorn</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="เปิดเมนู">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <nav id="menu" class="menu" aria-label="เมนูหลัก">
+      <a href="#home">Home</a>
+      <a href="#profile">Profile</a>
+      <a href="#biography">Biography</a>
+      <a href="#performance">Performance</a>
+      <a href="#contact">Contact</a>
+      <a href="#gallery">Gallery</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HOME: ใส่รูปพื้นหลังได้ที่ --hero-img ใน style.css -->
+<section class="hero" id="home" aria-roledescription="carousel" aria-label="ภาพหน้าแรก">
+  <div class="slides">
+    <!-- สไลด์ 1: วิดีโอ -->
+    <div class="slide active">
+      <video src="pic/angelkeyboard.mp4" autoplay muted loop playsinline preload="auto"></video>
+    </div>
+    <!-- สไลด์ 2: รูป pic/pic2 (ลองนามสกุล jpg, jpeg, png, webp ให้อัตโนมัติ) -->
+    <div class="slide">
+      <img src="pic/pic2.jpg" alt="Ashi Supakorn" data-exts="jpeg,png,webp">
+    </div>
+  </div>
+  <button class="arrow prev" type="button" aria-label="ก่อนหน้า">
+    <svg viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M46 12H3M12 3 3 12l9 9"/></svg>
+  </button>
+  <button class="arrow next" type="button" aria-label="ถัดไป">
+    <svg viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h43M36 3l9 9-9 9"/></svg>
+  </button>
+  <div class="hero-in">
+    <p class="label">Official Website</p>
+    <h1>Ashi Supakorn</h1>
+  </div>
+  <a class="cue label" href="#songs">Scroll Down</a>
+</section>
+
+<main>
+  <!-- SONGS -->
+  <section class="section" id="songs">
+    <h2 class="sec-title">Songs</h2>
+    <!-- เพิ่มเพลง: คัดลอกบล็อก <article class="song"> แล้วแก้ชื่อ data-track และลิงก์
+         (ไฟล์เสียงตั้งใน AUDIO_FILES ของ script.js) -->
+    <div class="songs-list">
+    <article class="song" data-track="1">
+      <div class="row">
+        <button class="play" type="button" aria-expanded="false" aria-label="ฟังตัวอย่างเพลง The Snow Is Falling">
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+        </button>
+        <div class="info"><h3>The Snow Is Falling</h3><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="links">
+          <a href="https://open.spotify.com/intl-th/artist/3CqFOoShK5cuTWIWAPm81C" target="_blank" rel="noopener noreferrer">Spotify</a>
+          <a href="https://www.youtube.com/channel/UCJ0Zevg5i6-Pj9jUPEppdJQ" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href="https://music.apple.com/" target="_blank" rel="noopener noreferrer">Apple Music</a>
+        </div>
+      </div>
+      <div class="player" hidden></div>
+    </article>
+
+    <article class="song" data-track="2">
+      <div class="row">
+        <button class="play" type="button" aria-expanded="false" aria-label="ฟังตัวอย่างเพลง A Moment">
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+        </button>
+        <div class="info"><h3>A Moment</h3><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="links">
+          <a href="https://open.spotify.com/intl-th/artist/3CqFOoShK5cuTWIWAPm81C" target="_blank" rel="noopener noreferrer">Spotify</a>
+          <a href="https://www.youtube.com/channel/UCJ0Zevg5i6-Pj9jUPEppdJQ" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href="https://music.apple.com/" target="_blank" rel="noopener noreferrer">Apple Music</a>
+        </div>
+      </div>
+      <div class="player" hidden></div>
+    </article>
+
+    <article class="song" data-track="3">
+      <div class="row">
+        <button class="play" type="button" aria-expanded="false" aria-label="ฟังตัวอย่างเพลง Time">
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+        </button>
+        <div class="info"><h3>Time</h3><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="links">
+          <a href="https://open.spotify.com/intl-th/artist/3CqFOoShK5cuTWIWAPm81C" target="_blank" rel="noopener noreferrer">Spotify</a>
+          <a href="https://www.youtube.com/channel/UCJ0Zevg5i6-Pj9jUPEppdJQ" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href="https://music.apple.com/" target="_blank" rel="noopener noreferrer">Apple Music</a>
+        </div>
+      </div>
+      <div class="player" hidden></div>
+    </article>
+
+    <article class="song" data-track="4">
+      <div class="row">
+        <button class="play" type="button" aria-expanded="false" aria-label="ฟังตัวอย่างเพลง Seasons Change">
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+        </button>
+        <div class="info"><h3>Seasons Change</h3><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="links">
+          <a href="https://open.spotify.com/intl-th/artist/3CqFOoShK5cuTWIWAPm81C" target="_blank" rel="noopener noreferrer">Spotify</a>
+          <a href="https://www.youtube.com/channel/UCJ0Zevg5i6-Pj9jUPEppdJQ" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href="https://music.apple.com/" target="_blank" rel="noopener noreferrer">Apple Music</a>
+        </div>
+      </div>
+      <div class="player" hidden></div>
+    </article>
+
+    <article class="song" data-track="5">
+      <div class="row">
+        <button class="play" type="button" aria-expanded="false" aria-label="ฟังตัวอย่างเพลง You’re My Whole World">
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+        </button>
+        <div class="info"><h3>You’re My Whole World</h3><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="links">
+          <a href="https://open.spotify.com/intl-th/artist/3CqFOoShK5cuTWIWAPm81C" target="_blank" rel="noopener noreferrer">Spotify</a>
+          <a href="https://www.youtube.com/channel/UCJ0Zevg5i6-Pj9jUPEppdJQ" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href="https://music.apple.com/" target="_blank" rel="noopener noreferrer">Apple Music</a>
+        </div>
+      </div>
+      <div class="player" hidden></div>
+    </article>
+
+    <article class="song" data-track="6">
+      <div class="row">
+        <button class="play" type="button" aria-expanded="false" aria-label="ฟังตัวอย่างเพลง May">
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+        </button>
+        <div class="info"><h3>May</h3><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="links">
+          <a href="https://open.spotify.com/intl-th/artist/3CqFOoShK5cuTWIWAPm81C" target="_blank" rel="noopener noreferrer">Spotify</a>
+          <a href="https://www.youtube.com/channel/UCJ0Zevg5i6-Pj9jUPEppdJQ" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href="https://music.apple.com/" target="_blank" rel="noopener noreferrer">Apple Music</a>
+        </div>
+      </div>
+      <div class="player" hidden></div>
+    </article>
+
+    <article class="song" data-track="7">
+      <div class="row">
+        <button class="play" type="button" aria-expanded="false" aria-label="ฟังตัวอย่างเพลง Day Dream">
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+        </button>
+        <div class="info"><h3>Day Dream</h3><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="links">
+          <a href="https://open.spotify.com/intl-th/artist/3CqFOoShK5cuTWIWAPm81C" target="_blank" rel="noopener noreferrer">Spotify</a>
+          <a href="https://www.youtube.com/channel/UCJ0Zevg5i6-Pj9jUPEppdJQ" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href="https://music.apple.com/" target="_blank" rel="noopener noreferrer">Apple Music</a>
+        </div>
+      </div>
+      <div class="player" hidden></div>
+    </article>
+
+    <article class="song" data-track="8">
+      <div class="row">
+        <button class="play" type="button" aria-expanded="false" aria-label="ฟังตัวอย่างเพลง October">
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+        </button>
+        <div class="info"><h3>October</h3><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="links">
+          <a href="https://open.spotify.com/intl-th/artist/3CqFOoShK5cuTWIWAPm81C" target="_blank" rel="noopener noreferrer">Spotify</a>
+          <a href="https://www.youtube.com/channel/UCJ0Zevg5i6-Pj9jUPEppdJQ" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href="https://music.apple.com/" target="_blank" rel="noopener noreferrer">Apple Music</a>
+        </div>
+      </div>
+      <div class="player" hidden></div>
+    </article>
+    </div>
+  </section>
+
+  <!-- PROFILE: แก้ข้อความ "ใส่..." เป็นข้อมูลจริง -->
+  <section class="section" id="profile">
+    <h2 class="sec-title">Profile</h2>
+    <div class="profile-grid">
+      <img class="photo" src="pic/pic4.jpg" alt="ภาพของ Ashi Supakorn" data-exts="jpeg,png,webp">
+      <dl class="facts">
+        <div><dt>Name</dt><dd>Ashi Supakorn</dd></div>
+        <div><dt>Genre</dt><dd>New Age Jazz</dd></div>
+        <div><dt>Works</dt><dd>8 songs</dd></div>
+        <div><dt>Since</dt><dd>2024</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- BIOGRAPHY -->
+  <section class="section" id="biography">
+    <h2 class="sec-title">Biography</h2>
+    <div class="prose">
+      <p>ผมชอบแต่งเพลงมาก สำหรับผม การแต่งเพลงคือวิธีที่ตรงที่สุดในการเล่าความรู้สึกที่คำพูดอธิบายได้ไม่หมด ทุกครั้งที่นั่งลงหน้าเปียโนแล้วเริ่มจากโน้ตแรก ผมไม่รู้เลยว่าเพลงจะพาไปที่ไหน และความไม่รู้นั้นเองที่ทำให้การแต่งเพลงสนุกและน่าหลงใหลไม่รู้จบ</p>
+      <p>ผมหลงใหลในดนตรีแจ๊ส เสน่ห์ของแจ๊สคือความอิสระ ทั้งการเล่นด้นสด การเรียบเรียงเสียงประสานที่ลึกและเปี่ยมอารมณ์ และการสื่อสารกับผู้ฟังผ่านเสียงดนตรีในแบบที่ไม่เหมือนกันสักครั้ง แจ๊สสอนให้ผมฟังให้มากขึ้น กล้าลอง และกล้าเล่นในแบบของตัวเอง ซึ่งกลายเป็นรากฐานของเพลงทุกเพลงที่ผมสร้างขึ้น</p>
+      <p>ตั้งแต่ปี 2024 ผมเริ่มทำเพลงในแนว New Age Jazz ที่ผสมความละเมียดของแจ๊สเข้ากับบรรยากาศอันกว้างและสงบของดนตรีสมัยใหม่ เป้าหมายของผมคืออยากนำเสนอแนวเพลงใหม่ๆ ให้ผู้ฟังได้ลองฟัง ไม่ว่าคุณจะคุ้นเคยกับแจ๊สหรือเพิ่งเคยฟังเป็นครั้งแรก ผมหวังว่าเสียงเปียโนเหล่านี้จะพาคุณหยุดพัก หายใจ และได้พบความรู้สึกบางอย่างที่เป็นของคุณเอง</p>
+    </div>
+  </section>
+
+  <!-- PERFORMANCE: แก้วันที่/สถานที่/ชื่อโชว์ให้เป็นของจริง (ตอนนี้เป็นข้อมูลตัวอย่าง)
+       ปุ่มจองบัตรลิงก์ไปเว็บจองบัตร: เปลี่ยน booking.html เป็นที่อยู่เว็บจริงเมื่อทำเสร็จ -->
+  <section class="section" id="performance">
+    <h2 class="sec-title">Performance</h2>
+    <ol class="shows">
+      <li class="show">
+        <time datetime="2026-12-31"><span class="d">31</span><span class="m">Dec 2026</span></time>
+        <div class="show-info"><h3>New Year Concert</h3><p>Goethe-Institut · Bangkok</p></div>
+        <a class="ticket label" href="index2.html?show=1">Get Tickets</a>
+      </li>
+      <li class="show">
+        <time datetime="2027-01-08"><span class="d">8</span><span class="m">Jan 2027</span></time>
+        <div class="show-info"><h3>Children's Day</h3><p>Ratchawinit Bangkaew School · Samut Prakan</p></div>
+        <a class="ticket label" href="index2.html?show=2">Get Tickets</a>
+      </li>
+      <li class="show">
+        <time datetime="2027-02-14"><span class="d">14</span><span class="m">Feb 2027</span></time>
+        <div class="show-info"><h3>Farewell Ceremony RWB</h3><p>Samut Prakan</p></div>
+        <span class="ticket sold label">Sold Out</span>
+      </li>
+    </ol>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <h2 class="sec-title">Contact</h2>
+    <div class="prose">
+      <p>สนใจร่วมงาน จองโชว์ หรืออยากทักทาย ติดต่อได้ที่</p>
+      <p><a class="mail" href="mailto:hello@example.com">hello@example.com</a></p>
+    </div>
+    <nav class="social" aria-label="ช่องทางติดต่อ">
+      <a class="label" href="https://www.instagram.com/ashi.supakorn" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a class="label" href="https://open.spotify.com/intl-th/artist/3CqFOoShK5cuTWIWAPm81C" target="_blank" rel="noopener noreferrer">Spotify</a>
+      <a class="label" href="https://www.youtube.com/channel/UCJ0Zevg5i6-Pj9jUPEppdJQ" target="_blank" rel="noopener noreferrer">YouTube</a>
+    </nav>
+  </section>
+
+  <!-- GALLERY: ใส่รูปจริงโดยแทน <div class="shot"> ด้วย
+       <figure class="shot"><img src="รูป.jpg" alt="คำอธิบายรูป" loading="lazy"></figure> -->
+  <section class="section" id="gallery">
+    <h2 class="sec-title">Gallery</h2>
+    <div class="gallery">
+      <figure class="shot"><img src="pic/pic7.jpg" alt="ภาพที่ 1 ของ Ashi Supakorn" data-exts="jpeg,png,webp" loading="lazy"></figure>
+      <figure class="shot"><img src="pic/pic8.jpg" alt="ภาพที่ 2 ของ Ashi Supakorn" data-exts="jpeg,png,webp" loading="lazy"></figure>
+      <figure class="shot"><img src="pic/pic9.jpg" alt="ภาพที่ 3 ของ Ashi Supakorn" data-exts="jpeg,png,webp" loading="lazy"></figure>
+      <figure class="shot"><img src="pic/pic10.jpg" alt="ภาพที่ 4 ของ Ashi Supakorn" data-exts="jpeg,png,webp" loading="lazy"></figure>
+      <figure class="shot"><img src="pic/pic11.jpg" alt="ภาพที่ 5 ของ Ashi Supakorn" data-exts="jpeg,png,webp" loading="lazy"></figure>
+      <figure class="shot"><img src="pic/pic12.jpg" alt="ภาพที่ 6 ของ Ashi Supakorn" data-exts="jpeg,png,webp" loading="lazy"></figure>
+    </div>
+  </section>
+</main>
+
+<footer class="footer label">© 2026 Ashi Supakorn. All Rights Reserved</footer>
+
+<div class="booking-modal" id="booking-modal" role="dialog" aria-modal="true" aria-label="จองบัตร" hidden>
+  <button class="booking-x" type="button" id="booking-x" aria-label="ปิด">×</button>
+  <iframe id="booking-frame" title="จองบัตร"></iframe>
+</div>
+<script type="text/plain" id="booking-tpl"><!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>จองบัตร — Ashi Supakorn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Athiti:wght@200;300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0a0a0b; --surface: #141416; --text: #ecebe8; --muted: #8f8e92; --line: #2a2a2f; --accent: #cdb98f;
+  --display: "Cormorant Garamond", "Athiti", serif;
+  --label: "Jost", "Athiti", sans-serif;
+  --body: "Athiti", system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--body); font-size: 1.0625rem; line-height: 1.8; padding-bottom: env(safe-area-inset-bottom, 0); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.label { font-family: var(--label); font-size: .75rem; letter-spacing: .24em; text-transform: uppercase; }
+
+.top { display: flex; justify-content: space-between; align-items: center; max-width: 44rem; margin: 0 auto; padding: calc(1rem + env(safe-area-inset-top, 0)) 1.25rem 1rem; }
+.top a { color: var(--muted); text-decoration: none; transition: color .2s; }
+.top a:hover { color: var(--accent); }
+.top .brand { color: var(--text); }
+
+main { max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+h1 { font-family: var(--display); font-weight: 500; text-transform: uppercase; text-align: center; font-size: clamp(2rem, 7vw, 3rem); letter-spacing: .14em; padding-left: .14em; }
+h1::after { content: ""; display: block; width: 2.5rem; height: 1px; background: var(--accent); margin: 1.25rem auto 2.5rem; }
+fieldset { border: 0; padding: 0; margin-bottom: 2.25rem; min-width: 0; }
+legend { font-family: var(--label); font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); margin-bottom: .9rem; }
+
+.opts { display: grid; gap: .6rem; }
+.opt { position: relative; }
+.opt input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.opt span { display: flex; justify-content: space-between; gap: 1rem; align-items: center; padding: 1rem 1.25rem; border: 1px solid var(--line); background: var(--surface); transition: border-color .2s; }
+.opt input:checked + span { border-color: var(--accent); }
+.opt input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+.opt input:disabled + span { opacity: .45; cursor: not-allowed; }
+.opt b { font-family: var(--display); font-weight: 500; font-size: 1.25rem; display: block; line-height: 1.3; }
+.opt small { color: var(--muted); font-size: .92rem; }
+.opt em { font-style: normal; font-family: var(--label); font-size: .8rem; letter-spacing: .1em; color: var(--accent); white-space: nowrap; }
+
+.qty { display: inline-flex; align-items: center; border: 1px solid var(--line); background: var(--surface); }
+.qty button { width: 3rem; height: 3rem; border: 0; background: transparent; color: var(--text); font-size: 1.4rem; cursor: pointer; }
+.qty button:hover { color: var(--accent); }
+.qty output { min-width: 3rem; text-align: center; font-family: var(--display); font-size: 1.4rem; }
+
+.field { display: grid; gap: .3rem; margin-bottom: 1rem; }
+.field label { color: var(--muted); font-size: .95rem; }
+.field input { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--line); padding: .8rem 1rem; width: 100%; border-radius: 0; }
+.field input:focus { border-color: var(--accent); outline: none; }
+
+.total { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 1.25rem; margin-bottom: 1.5rem; }
+.total strong { font-family: var(--display); font-weight: 500; font-size: 2rem; color: var(--accent); }
+.btn { display: block; width: 100%; padding: 1rem 1.5rem; border: 1px solid var(--accent); background: var(--accent); color: var(--bg); font-family: var(--label); font-size: .8rem; letter-spacing: .24em; text-transform: uppercase; text-align: center; text-decoration: none; cursor: pointer; transition: background .2s, color .2s; }
+.btn:hover { background: transparent; color: var(--accent); }
+.btn.ghost { background: transparent; color: var(--accent); margin-top: .75rem; }
+.btn.ghost:hover { background: var(--accent); color: var(--bg); }
+.err { color: #e9967a; font-size: .95rem; min-height: 1.4rem; margin-bottom: .75rem; }
+
+.done { text-align: center; }
+.done[hidden], form[hidden] { display: none; }
+.code { font-family: var(--label); font-size: 1.6rem; letter-spacing: .3em; color: var(--accent); margin: .5rem 0 1.5rem; }
+.sum { text-align: left; border-top: 1px solid var(--line); margin: 1.5rem 0; }
+.sum div { display: flex; justify-content: space-between; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--line); }
+.sum dt { color: var(--muted); }
+.sum dd { text-align: right; }
+.note { color: var(--muted); font-size: .95rem; margin-bottom: 1.5rem; }
+</style>
+</head>
+<body>
+<header class="top label">
+  <a class="brand" href="#" data-close>Ashi Supakorn</a>
+  <a href="#" data-close>← กลับหน้าหลัก</a>
+</header>
+
+<main>
+  <h1>Tickets</h1>
+
+  <form id="f" novalidate>
+    <fieldset>
+      <legend>1 · เลือกโชว์</legend>
+      <div class="opts" id="shows"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>2 · เลือกประเภทบัตร</legend>
+      <div class="opts" id="zones"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>3 · จำนวนบัตร</legend>
+      <div class="qty">
+        <button type="button" id="minus" aria-label="ลดจำนวน">−</button>
+        <output id="qty" aria-live="polite">1</output>
+        <button type="button" id="plus" aria-label="เพิ่มจำนวน">+</button>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>4 · ข้อมูลผู้จอง</legend>
+      <div class="field"><label for="name">ชื่อ-นามสกุล</label><input id="name" autocomplete="name" required></div>
+      <div class="field"><label for="email">อีเมล</label><input id="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="phone">เบอร์โทร</label><input id="phone" type="tel" autocomplete="tel" required></div>
+    </fieldset>
+
+    <div class="total"><span>ยอดรวม</span><strong id="total">฿0</strong></div>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" type="submit">ยืนยันการจอง</button>
+  </form>
+
+  <section class="done" id="done" hidden>
+    <p class="label" style="color:var(--accent)">Booking Received</p>
+    <p class="code" id="code"></p>
+    <p>บันทึกรายการจองของคุณแล้ว</p>
+    <dl class="sum" id="sum"></dl>
+    <p class="note">กดปุ่มด้านล่างเพื่อส่งรายละเอียดการจองไปทางอีเมล แล้วทีมงานจะติดต่อกลับเรื่องการชำระเงิน ที่นั่งจะยืนยันเมื่อชำระเงินเรียบร้อย</p>
+    <a class="btn" id="mail" href="#">ส่งการจองทางอีเมล</a>
+    <a class="btn ghost" href="#" data-close>กลับหน้าหลัก</a>
+  </section>
+</main>
+
+<script>
+/* ---------- ตั้งค่า: แก้ข้อมูลโชว์ ราคา และอีเมลรับจองที่นี่ ---------- */
+const BOOKING_EMAIL = 'hello@example.com';
+const MAX_QTY = 6;
+/* ลำดับ id ต้องตรงกับ ?show=1,2,3 ในปุ่ม Get Tickets (ข้อมูลตัวอย่าง) */
+const SHOWS = [
+  { id: 1, name: 'New Year Concert', info: '31 ธ.ค. 2026 · Goethe-Institut · กรุงเทพฯ', sold: false },
+  { id: 2, name: "Children's Day", info: '8 ม.ค. 2027 · โรงเรียนราชวินิตบางแก้ว · สมุทรปราการ', sold: false },
+  { id: 3, name: 'Farewell Ceremony RWB', info: '14 ก.พ. 2027 · สมุทรปราการ', sold: true }
+];
+const ZONES = [
+  { id: 'std', name: 'Standard', info: 'ที่นั่งทั่วไป', price: 800 },
+  { id: 'vip', name: 'VIP', info: 'ที่นั่งแถวหน้า', price: 1500 }
+];
+
+/* ---------- วาดตัวเลือก ---------- */
+const baht = n => '฿' + n.toLocaleString('th-TH');
+const $ = id => document.getElementById(id);
+const wanted = Number('__SHOW__');
+
+function esc(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+
+$('shows').innerHTML = SHOWS.map(s =>
+  `<label class="opt"><input type="radio" name="show" value="${s.id}" ${s.sold ? 'disabled' : ''}>
+   <span><div><b>${esc(s.name)}</b><small>${esc(s.info)}</small></div>${s.sold ? '<em>SOLD OUT</em>' : ''}</span></label>`).join('');
+$('zones').innerHTML = ZONES.map((z, i) =>
+  `<label class="opt"><input type="radio" name="zone" value="${z.id}" ${i === 0 ? 'checked' : ''}>
+   <span><div><b>${z.name}</b><small>${z.info}</small></div><em>${baht(z.price)} / ใบ</em></span></label>`).join('');
+
+/* เลือกโชว์ตาม ?show= ถ้าไม่มีหรือบัตรหมด ให้เลือกโชว์แรกที่ยังมีบัตร */
+const pick = SHOWS.find(s => s.id === wanted && !s.sold) || SHOWS.find(s => !s.sold);
+if (pick) document.querySelector('input[name="show"][value="' + pick.id + '"]').checked = true;
+
+/* ---------- จำนวน + ยอดรวม ---------- */
+let qty = 1;
+function update() {
+  $('qty').textContent = qty;
+  const z = ZONES.find(z => z.id === document.querySelector('input[name="zone"]:checked').value);
+  $('total').textContent = baht(z.price * qty);
+}
+$('minus').onclick = () => { qty = Math.max(1, qty - 1); update(); };
+$('plus').onclick = () => { qty = Math.min(MAX_QTY, qty + 1); update(); };
+document.querySelectorAll('input[name="zone"]').forEach(r => r.addEventListener('change', update));
+update();
+
+/* ---------- ส่งฟอร์ม ---------- */
+$('f').addEventListener('submit', function (e) {
+  e.preventDefault();
+  const name = $('name').value.trim(), email = $('email').value.trim(), phone = $('phone').value.trim();
+  const showEl = document.querySelector('input[name="show"]:checked');
+  if (!showEl) return $('err').textContent = 'กรุณาเลือกโชว์';
+  if (!name) return $('err').textContent = 'กรุณากรอกชื่อ-นามสกุล';
+  if (!/^\S+@\S+\.\S+$/.test(email)) return $('err').textContent = 'อีเมลไม่ถูกต้อง';
+  if (phone.replace(/\D/g, '').length < 9) return $('err').textContent = 'เบอร์โทรไม่ถูกต้อง';
+  $('err').textContent = '';
+
+  const show = SHOWS.find(s => s.id === Number(showEl.value));
+  const zone = ZONES.find(z => z.id === document.querySelector('input[name="zone"]:checked').value);
+  const total = baht(zone.price * qty);
+  const code = 'AS' + Date.now().toString(36).toUpperCase().slice(-6);
+
+  const rows = [['โชว์', show.name], ['วัน-สถานที่', show.info], ['ประเภทบัตร', zone.name + ' × ' + qty],
+                ['ยอดรวม', total], ['ผู้จอง', name], ['อีเมล', email], ['เบอร์โทร', phone]];
+  $('code').textContent = code;
+  $('sum').innerHTML = rows.map(r => `<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join('');
+
+  const body = 'รหัสการจอง: ' + code + '\n' + rows.map(r => r[0] + ': ' + r[1]).join('\n');
+  $('mail').target = '_top'; $('mail').href = 'mailto:' + BOOKING_EMAIL + '?subject=' + encodeURIComponent('จองบัตร ' + code) + '&body=' + encodeURIComponent(body);
+
+  $('f').hidden = true;
+  $('done').hidden = false;
+  window.scrollTo(0, 0);
+});
+document.addEventListener('click',function(e){var c=e.target.closest('[data-close]');if(c){e.preventDefault();parent.postMessage('close-booking','*');}});
+<\/script>
+</body>
+</html></script>
+
+<script>
+/* ---------- ตั้งค่า ----------
+   ไฟล์เสียงของแต่ละเพลง เรียงตามลำดับเพลง 1-8 (path เริ่มจากโฟลเดอร์ที่มี index.html)
+   วางไฟล์ไว้ในโฟลเดอร์ song/ แล้วแก้ชื่อไฟล์ให้ตรงกับของจริง */
+const AUDIO_FILES = [
+  'song/thesnowisfalling.wav',   /* 1 The Snow Is Falling */
+  'song/amoment.wav',            /* 2 A Moment */
+  'song/time.wav',               /* 3 Time */
+  'song/seasonchange.wav',       /* 4 Seasons Change */
+  'song/youremywholeworld.wav',  /* 5 You’re My Whole World */
+  'song/justadream.wav',         /* 6 May */
+  'song/daydream.wav',           /* 7 Day Dream */
+  'song/october.wav'             /* 8 October */
+];
+
+/* สำรอง: ถ้าเพลงไหนไม่มีไฟล์เสียง (ใส่ '' ไว้) จะเปิด playlist YouTube แทน */
+/* ความยาวตัวอย่างสูงสุด (วินาที) เล่นถึงเวลานี้แล้วเครื่องเล่นจะปิดเอง */
+const PREVIEW_SECONDS = 60;
+
+const PLAYLIST_ID = 'OLAK5uy_nmIPJ46zJYVNSYK1-nJu_dhlCeISfBEjw';
+
+/* ฟังตัวอย่าง: สร้างเครื่องเล่นตอนกดปุ่มเท่านั้น เล่นได้ทีละเพลง กดซ้ำเพื่อปิด */
+function closeAll() {
+  document.querySelectorAll('.song').forEach(function (song) {
+    song.classList.remove('is-open');
+    const box = song.querySelector('.player');
+    const audio = box.querySelector('audio');
+    if (audio) audio.pause();
+    box.hidden = true;
+    box.textContent = '';           /* ลบเครื่องเล่น = หยุดเสียง */
+    song.querySelector('.play').setAttribute('aria-expanded', 'false');
+  });
+}
+
+document.querySelectorAll('.play').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    const song = btn.closest('.song');
+    const box = song.querySelector('.player');
+    const wasOpen = !box.hidden;
+    closeAll();
+    if (wasOpen) return;
+
+    /* data-track เริ่มนับที่ 1 */
+    const track = Math.max(1, Number(song.dataset.track || 1));
+    const file = AUDIO_FILES[track - 1];
+
+    if (file) {
+      /* เล่นไฟล์เสียงจากโฟลเดอร์ song/ */
+      const a = document.createElement('audio');
+      a.controls = true;
+      a.autoplay = true;
+      a.preload = 'none';
+      a.src = file;
+      a.addEventListener('timeupdate', function () {
+        if (a.currentTime >= PREVIEW_SECONDS) closeAll();
+      });
+      a.addEventListener('ended', closeAll);
+      a.addEventListener('error', function () {
+        box.textContent = '';
+        const p = document.createElement('p');
+        p.textContent = 'หาไฟล์เสียงไม่เจอ: ' + file + ' — เช็กว่าไฟล์อยู่ในโฟลเดอร์ song และชื่อตรงกับใน script.js';
+        box.appendChild(p);
+      });
+      box.appendChild(a);
+    } else {
+      /* สำรอง: YouTube playlist (ต้องเปิดผ่านเซิร์ฟเวอร์ ไม่ใช่ file://) */
+      if (location.protocol === 'file:') {
+        const p = document.createElement('p');
+        p.textContent = 'เพลงนี้ยังไม่มีไฟล์เสียง ใส่ชื่อไฟล์ใน AUDIO_FILES ของ script.js ก่อนนะ';
+        box.appendChild(p);
+      } else {
+        const f = document.createElement('iframe');
+        f.src = 'https://www.youtube.com/embed/videoseries?list=' + encodeURIComponent(PLAYLIST_ID) +
+                '&index=' + (track - 1) + '&autoplay=1&rel=0';
+        f.title = 'ตัวอย่างเพลง ' + song.querySelector('h3').textContent;
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; web-share';
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.allowFullscreen = true;
+        box.appendChild(f);
+      }
+    }
+
+    box.hidden = false;
+    song.classList.add('is-open');
+    btn.setAttribute('aria-expanded', 'true');
+  });
+});
+
+/* ---------- เมนูบาร์ ---------- */
+const topbar = document.querySelector('.topbar');
+const menuBtn = document.querySelector('.menu-btn');
+
+function setMenu(open) {
+  topbar.classList.toggle('open', open);
+  document.body.classList.toggle('no-scroll', open);
+  menuBtn.setAttribute('aria-expanded', String(open));
+  menuBtn.setAttribute('aria-label', open ? 'ปิดเมนู' : 'เปิดเมนู');
+}
+menuBtn.addEventListener('click', function () { setMenu(!topbar.classList.contains('open')); });
+document.querySelectorAll('.menu a').forEach(function (a) {
+  a.addEventListener('click', function () { setMenu(false); });
+});
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+
+/* เมนูบาร์ทึบเมื่อเลื่อนลงจากบนสุด */
+function onScroll() { topbar.classList.toggle('scrolled', window.scrollY > 40); }
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+/* ไฮไลต์เมนูตามส่วนที่กำลังดูอยู่ (ส่วน Songs นับเป็น Home) */
+const links = document.querySelectorAll('.menu a');
+const observer = new IntersectionObserver(function (entries) {
+  entries.forEach(function (entry) {
+    if (!entry.isIntersecting) return;
+    const id = entry.target.id === 'songs' ? 'home' : entry.target.id;
+    links.forEach(function (a) {
+      if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  });
+}, { rootMargin: '-40% 0px -55% 0px' });
+['home', 'songs', 'profile', 'biography', 'performance', 'contact', 'gallery'].forEach(function (id) {
+  const el = document.getElementById(id);
+  if (el) observer.observe(el);
+});
+
+/* ---------- สไลด์ Hero ---------- */
+const slides = document.querySelectorAll('.hero .slide');
+let cur = 0;
+function showSlide(n) {
+  cur = (n + slides.length) % slides.length;
+  slides.forEach(function (sl, i) {
+    sl.classList.toggle('active', i === cur);
+    const v = sl.querySelector('video');
+    if (v) { if (i === cur) v.play().catch(function () {}); else v.pause(); }
+  });
+}
+document.querySelector('.arrow.prev').addEventListener('click', function () { showSlide(cur - 1); });
+document.querySelector('.arrow.next').addEventListener('click', function () { showSlide(cur + 1); });
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'ArrowLeft') showSlide(cur - 1);
+  if (e.key === 'ArrowRight') showSlide(cur + 1);
+});
+/* ปัดซ้าย/ขวาบนมือถือ */
+let tx = null;
+const hero = document.getElementById('home');
+hero.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+hero.addEventListener('touchend', function (e) {
+  if (tx === null) return;
+  const dx = e.changedTouches[0].clientX - tx;
+  if (Math.abs(dx) > 50) showSlide(cur + (dx < 0 ? 1 : -1));
+  tx = null;
+});
+
+/* รูป pic2 / pic4: ถ้า .jpg ไม่เจอ ลองนามสกุลอื่นต่อให้อัตโนมัติ */
+document.querySelectorAll('img[data-exts]').forEach(function (img) {
+  const exts = img.dataset.exts.split(',');
+  img.addEventListener('error', function () {
+    const next = exts.shift();
+    if (next) img.src = img.src.replace(/\.[a-z]+$/i, '.' + next);
+  });
+});
+
+/* ---------- จองบัตร: เปิดหน้าจองเป็นหน้าต่างเด้งในหน้านี้ (ไม่ต้องใช้ไฟล์ index2.html) ---------- */
+(function () {
+  const modal = document.getElementById('booking-modal');
+  const frame = document.getElementById('booking-frame');
+  const tpl = document.getElementById('booking-tpl').textContent.split('<\\/script>').join('<' + '/script>');
+  function openBooking(show) {
+    frame.srcdoc = tpl.replace('__SHOW__', String(show || 0));
+    modal.hidden = false; modal.classList.add('open');
+    document.body.classList.add('booking-open');
+    document.getElementById('booking-x').focus();
+  }
+  function closeBooking() {
+    modal.classList.remove('open'); modal.hidden = true;
+    document.body.classList.remove('booking-open');
+    frame.srcdoc = '';
+  }
+  document.querySelectorAll('a.ticket[href]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      const m = /show=(\d+)/.exec(a.getAttribute('href'));
+      openBooking(m ? m[1] : 0);
+    });
+  });
+  document.getElementById('booking-x').addEventListener('click', closeBooking);
+  window.addEventListener('message', function (e) { if (e.data === 'close-booking') closeBooking(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) closeBooking(); });
+})();
+</script>
+</body>
+</html>
