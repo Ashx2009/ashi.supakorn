@@ -171,7 +171,7 @@ a { color: inherit; }
 .player { padding: 0 0 1.75rem; }
 .player[hidden] { display: none; }
 .player audio { width: 100%; display: block; }
-.player iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; display: block; }
+.player iframe { width: 100%; height: 152px; aspect-ratio: auto; border: 0; border-radius: .75rem; display: block; }
 .player p { color: var(--muted); font-size: .95rem; }
 .player a { color: var(--accent); }
 
@@ -293,8 +293,7 @@ body.booking-open { overflow: hidden; }
   <!-- SONGS -->
   <section class="section" id="songs">
     <h2 class="sec-title">Songs</h2>
-    <!-- เพิ่มเพลง: คัดลอกบล็อก <article class="song"> แล้วแก้ชื่อ data-track และลิงก์
-         (ไฟล์เสียงตั้งใน AUDIO_FILES ของ script.js) -->
+    <!-- เพลงทั้ง 8 เพลงเชื่อมกับ Spotify Track ID ในสคริปต์ด้านล่าง -->
     <div class="songs-list">
     <article class="song" data-track="1">
       <div class="row">
@@ -304,7 +303,7 @@ body.booking-open { overflow: hidden; }
         </button>
         <div class="info"><h3>The Snow Is Falling</h3><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></div>
         <div class="links">
-          <a href="https://open.spotify.com/intl-th/artist/3CqFOoShK5cuTWIWAPm81C" target="_blank" rel="noopener noreferrer">Spotify</a>
+          <a href="https://open.spotify.com/track/6ZU1dpg0dPWQPcHDpPiGBi" target="_blank" rel="noopener noreferrer">Spotify</a>
           <a href="https://www.youtube.com/channel/UCJ0Zevg5i6-Pj9jUPEppdJQ" target="_blank" rel="noopener noreferrer">YouTube</a>
           <a href="https://music.apple.com/" target="_blank" rel="noopener noreferrer">Apple Music</a>
         </div>
@@ -320,7 +319,7 @@ body.booking-open { overflow: hidden; }
         </button>
         <div class="info"><h3>A Moment</h3><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></div>
         <div class="links">
-          <a href="https://open.spotify.com/intl-th/artist/3CqFOoShK5cuTWIWAPm81C" target="_blank" rel="noopener noreferrer">Spotify</a>
+          <a href="https://open.spotify.com/track/4iQCTZmnfJmFIs4BNhZ9xB" target="_blank" rel="noopener noreferrer">Spotify</a>
           <a href="https://www.youtube.com/channel/UCJ0Zevg5i6-Pj9jUPEppdJQ" target="_blank" rel="noopener noreferrer">YouTube</a>
           <a href="https://music.apple.com/" target="_blank" rel="noopener noreferrer">Apple Music</a>
         </div>
@@ -336,7 +335,7 @@ body.booking-open { overflow: hidden; }
         </button>
         <div class="info"><h3>Time</h3><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></div>
         <div class="links">
-          <a href="https://open.spotify.com/intl-th/artist/3CqFOoShK5cuTWIWAPm81C" target="_blank" rel="noopener noreferrer">Spotify</a>
+          <a href="https://open.spotify.com/track/0V2KJo0WibMprCsD0AnbhR" target="_blank" rel="noopener noreferrer">Spotify</a>
           <a href="https://www.youtube.com/channel/UCJ0Zevg5i6-Pj9jUPEppdJQ" target="_blank" rel="noopener noreferrer">YouTube</a>
           <a href="https://music.apple.com/" target="_blank" rel="noopener noreferrer">Apple Music</a>
         </div>
@@ -352,7 +351,7 @@ body.booking-open { overflow: hidden; }
         </button>
         <div class="info"><h3>Seasons Change</h3><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></div>
         <div class="links">
-          <a href="https://open.spotify.com/intl-th/artist/3CqFOoShK5cuTWIWAPm81C" target="_blank" rel="noopener noreferrer">Spotify</a>
+          <a href="https://open.spotify.com/track/32xI8WVaFf8Cug35dbpnrr" target="_blank" rel="noopener noreferrer">Spotify</a>
           <a href="https://www.youtube.com/channel/UCJ0Zevg5i6-Pj9jUPEppdJQ" target="_blank" rel="noopener noreferrer">YouTube</a>
           <a href="https://music.apple.com/" target="_blank" rel="noopener noreferrer">Apple Music</a>
         </div>
@@ -368,7 +367,7 @@ body.booking-open { overflow: hidden; }
         </button>
         <div class="info"><h3>You’re My Whole World</h3><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></div>
         <div class="links">
-          <a href="https://open.spotify.com/intl-th/artist/3CqFOoShK5cuTWIWAPm81C" target="_blank" rel="noopener noreferrer">Spotify</a>
+          <a href="https://open.spotify.com/track/1oqYzqko9UiEFf590LbMRa" target="_blank" rel="noopener noreferrer">Spotify</a>
           <a href="https://www.youtube.com/channel/UCJ0Zevg5i6-Pj9jUPEppdJQ" target="_blank" rel="noopener noreferrer">YouTube</a>
           <a href="https://music.apple.com/" target="_blank" rel="noopener noreferrer">Apple Music</a>
         </div>
@@ -384,7 +383,7 @@ body.booking-open { overflow: hidden; }
         </button>
         <div class="info"><h3>May</h3><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></div>
         <div class="links">
-          <a href="https://open.spotify.com/intl-th/artist/3CqFOoShK5cuTWIWAPm81C" target="_blank" rel="noopener noreferrer">Spotify</a>
+          <a href="https://open.spotify.com/track/3Fx9MQpwZ1mhCu20EOvQYU" target="_blank" rel="noopener noreferrer">Spotify</a>
           <a href="https://www.youtube.com/channel/UCJ0Zevg5i6-Pj9jUPEppdJQ" target="_blank" rel="noopener noreferrer">YouTube</a>
           <a href="https://music.apple.com/" target="_blank" rel="noopener noreferrer">Apple Music</a>
         </div>
@@ -400,7 +399,7 @@ body.booking-open { overflow: hidden; }
         </button>
         <div class="info"><h3>Day Dream</h3><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></div>
         <div class="links">
-          <a href="https://open.spotify.com/intl-th/artist/3CqFOoShK5cuTWIWAPm81C" target="_blank" rel="noopener noreferrer">Spotify</a>
+          <a href="https://open.spotify.com/track/0SmPATtB1jeYoU8mt2wghu" target="_blank" rel="noopener noreferrer">Spotify</a>
           <a href="https://www.youtube.com/channel/UCJ0Zevg5i6-Pj9jUPEppdJQ" target="_blank" rel="noopener noreferrer">YouTube</a>
           <a href="https://music.apple.com/" target="_blank" rel="noopener noreferrer">Apple Music</a>
         </div>
@@ -416,7 +415,7 @@ body.booking-open { overflow: hidden; }
         </button>
         <div class="info"><h3>October</h3><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></div>
         <div class="links">
-          <a href="https://open.spotify.com/intl-th/artist/3CqFOoShK5cuTWIWAPm81C" target="_blank" rel="noopener noreferrer">Spotify</a>
+          <a href="https://open.spotify.com/track/7c7gnMq1X5vUBuw56B6vpB" target="_blank" rel="noopener noreferrer">Spotify</a>
           <a href="https://www.youtube.com/channel/UCJ0Zevg5i6-Pj9jUPEppdJQ" target="_blank" rel="noopener noreferrer">YouTube</a>
           <a href="https://music.apple.com/" target="_blank" rel="noopener noreferrer">Apple Music</a>
         </div>
@@ -478,7 +477,7 @@ body.booking-open { overflow: hidden; }
     <h2 class="sec-title">Contact</h2>
     <div class="prose">
       <p>สนใจร่วมงาน จองโชว์ หรืออยากทักทาย ติดต่อได้ที่</p>
-      <p><a class="mail" href="mailto:hello@example.com">hello@example.com</a></p>
+      <p><a class="mail" href="mailto:supakorn.ashi@gmail.com">supakorn.ashi@gmail.com</a></p>
     </div>
     <nav class="social" aria-label="ช่องทางติดต่อ">
       <a class="label" href="https://www.instagram.com/ashi.supakorn" target="_blank" rel="noopener noreferrer">Instagram</a>
@@ -712,40 +711,30 @@ document.addEventListener('click',function(e){var c=e.target.closest('[data-clos
 </html></script>
 
 <script>
-/* ---------- ตั้งค่า ----------
-   ไฟล์เสียงของแต่ละเพลง เรียงตามลำดับเพลง 1-8 (path เริ่มจากโฟลเดอร์ที่มี index.html)
-   วางไฟล์ไว้ในโฟลเดอร์ song/ แล้วแก้ชื่อไฟล์ให้ตรงกับของจริง */
-const AUDIO_FILES = [
-  'song/thesnowisfalling.wav',   /* 1 The Snow Is Falling */
-  'song/amoment.wav',            /* 2 A Moment */
-  'song/time.wav',               /* 3 Time */
-  'song/seasonchange.wav',       /* 4 Seasons Change */
-  'song/youremywholeworld.wav',  /* 5 You’re My Whole World */
-  'song/justadream.wav',         /* 6 May */
-  'song/daydream.wav',           /* 7 Day Dream */
-  'song/october.wav'             /* 8 October */
+/* ---------- Spotify Player ---------- */
+const SPOTIFY_TRACKS = [
+  '6ZU1dpg0dPWQPcHDpPiGBi', // 1 The Snow Is Falling
+  '4iQCTZmnfJmFIs4BNhZ9xB', // 2 A Moment
+  '0V2KJo0WibMprCsD0AnbhR', // 3 Time
+  '32xI8WVaFf8Cug35dbpnrr', // 4 Seasons Change
+  '1oqYzqko9UiEFf590LbMRa', // 5 You're My Whole World
+  '3Fx9MQpwZ1mhCu20EOvQYU', // 6 May
+  '0SmPATtB1jeYoU8mt2wghu', // 7 Day Dream
+  '7c7gnMq1X5vUBuw56B6vpB'  // 8 October
 ];
 
-/* สำรอง: ถ้าเพลงไหนไม่มีไฟล์เสียง (ใส่ '' ไว้) จะเปิด playlist YouTube แทน */
-/* ความยาวตัวอย่างสูงสุด (วินาที) เล่นถึงเวลานี้แล้วเครื่องเล่นจะปิดเอง */
-const PREVIEW_SECONDS = 60;
-
-const PLAYLIST_ID = 'OLAK5uy_nmIPJ46zJYVNSYK1-nJu_dhlCeISfBEjw';
-
-/* ฟังตัวอย่าง: สร้างเครื่องเล่นตอนกดปุ่มเท่านั้น เล่นได้ทีละเพลง กดซ้ำเพื่อปิด */
+/* เปิดเครื่องเล่น Spotify เฉพาะเพลงที่เลือก เล่นพร้อมกันทีละเพลง */
 function closeAll() {
   document.querySelectorAll('.song').forEach(function (song) {
     song.classList.remove('is-open');
     const box = song.querySelector('.player');
-    const audio = box.querySelector('audio');
-    if (audio) audio.pause();
-    box.hidden = true;
-    box.textContent = '';           /* ลบเครื่องเล่น = หยุดเสียง */
-    song.querySelector('.play').setAttribute('aria-expanded', 'false');
+    if (box) { box.innerHTML = ''; box.hidden = true; }
+    const button = song.querySelector('.play');
+    if (button) button.setAttribute('aria-expanded', 'false');
   });
 }
 
-document.querySelectorAll('.play').forEach(function (btn) {
+document.querySelectorAll('.song .play').forEach(function (btn) {
   btn.addEventListener('click', function () {
     const song = btn.closest('.song');
     const box = song.querySelector('.player');
@@ -753,46 +742,21 @@ document.querySelectorAll('.play').forEach(function (btn) {
     closeAll();
     if (wasOpen) return;
 
-    /* data-track เริ่มนับที่ 1 */
-    const track = Math.max(1, Number(song.dataset.track || 1));
-    const file = AUDIO_FILES[track - 1];
+    const track = Number(song.dataset.track || 1);
+    const trackId = SPOTIFY_TRACKS[track - 1];
+    if (!trackId) return;
 
-    if (file) {
-      /* เล่นไฟล์เสียงจากโฟลเดอร์ song/ */
-      const a = document.createElement('audio');
-      a.controls = true;
-      a.autoplay = true;
-      a.preload = 'none';
-      a.src = file;
-      a.addEventListener('timeupdate', function () {
-        if (a.currentTime >= PREVIEW_SECONDS) closeAll();
-      });
-      a.addEventListener('ended', closeAll);
-      a.addEventListener('error', function () {
-        box.textContent = '';
-        const p = document.createElement('p');
-        p.textContent = 'หาไฟล์เสียงไม่เจอ: ' + file + ' — เช็กว่าไฟล์อยู่ในโฟลเดอร์ song และชื่อตรงกับใน script.js';
-        box.appendChild(p);
-      });
-      box.appendChild(a);
-    } else {
-      /* สำรอง: YouTube playlist (ต้องเปิดผ่านเซิร์ฟเวอร์ ไม่ใช่ file://) */
-      if (location.protocol === 'file:') {
-        const p = document.createElement('p');
-        p.textContent = 'เพลงนี้ยังไม่มีไฟล์เสียง ใส่ชื่อไฟล์ใน AUDIO_FILES ของ script.js ก่อนนะ';
-        box.appendChild(p);
-      } else {
-        const f = document.createElement('iframe');
-        f.src = 'https://www.youtube.com/embed/videoseries?list=' + encodeURIComponent(PLAYLIST_ID) +
-                '&index=' + (track - 1) + '&autoplay=1&rel=0';
-        f.title = 'ตัวอย่างเพลง ' + song.querySelector('h3').textContent;
-        f.allow = 'autoplay; encrypted-media; picture-in-picture; web-share';
-        f.referrerPolicy = 'strict-origin-when-cross-origin';
-        f.allowFullscreen = true;
-        box.appendChild(f);
-      }
-    }
+    const frame = document.createElement('iframe');
+    frame.src = 'https://open.spotify.com/embed/track/' + trackId + '?utm_source=generator&theme=0';
+    frame.title = 'Spotify Player - ' + song.querySelector('h3').textContent;
+    frame.width = '100%';
+    frame.height = '152';
+    frame.loading = 'lazy';
+    frame.setAttribute('frameborder', '0');
+    frame.setAttribute('allow', 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture');
+    frame.allowFullscreen = true;
 
+    box.appendChild(frame);
     box.hidden = false;
     song.classList.add('is-open');
     btn.setAttribute('aria-expanded', 'true');
